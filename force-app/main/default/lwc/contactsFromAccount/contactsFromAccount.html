@@ -1,0 +1,64 @@
+<template>
+
+     <lightning-card title="Lista de contactos">
+        <!-- Boton Crear contacto-->
+        <div slot="actions">
+            <lightning-button 
+                variant="brand"
+                label="Nuevo Contacto" 
+                onclick={crearContacto}
+                icon-name="utility:add">
+            </lightning-button>
+
+             <!-- Boton Elegir columnas-->
+            <lightning-button 
+                variant="brand"
+                label="Seleccionar columnas" 
+                onclick={mostrarConfiguracionColumnas}
+                icon-name="utility:rows">
+            </lightning-button>
+
+            <!--Buscar contacto-->
+            <lightning-input 
+              type="search"
+              label="Buscar contacto"
+              onchange={buscarContacto}
+            ></lightning-input>
+        </div>
+        <div class="slds-s-around_medium">
+
+            <!-- lista para elegir columnas-->
+            <template if:true={mostrarOpciones}>
+                <lightning-card>
+                    <div class="slds-p-around_small slds-theme_shade">
+                        <lightning-dual-listbox 
+                            label="Elegir columnas" 
+                            source-label="Disponibles" 
+                            selected-label="Visibles"
+                            options={opcionesListBox} 
+                            value={columnasSeleccionada}
+                            onchange={columnaDinamica}>
+                        </lightning-dual-listbox>
+                    </div>
+                </lightning-card>
+            </template>
+
+            <!-- tabla de contactos-->
+            <lightning-datatable 
+                key-field="Id" 
+                data={listaContactos} 
+                columns={columns}
+                sorted-direction={sortedDirection} 
+                sorted-by={sortedBy} 
+                onsort={sort} 
+                onrowaction={accionesEnLista}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </div>
+    </lightning-card>
+
+
+   
+
+   
+</template>
